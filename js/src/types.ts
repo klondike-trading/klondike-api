@@ -6,8 +6,8 @@
 /** Aggressor (taker) side of a trade. */
 export type Side = "buy" | "sell" | "unknown";
 
-/** Spot pair or perpetual swap. */
-export type Market = "spot" | "perp";
+/** Spot pair, perpetual swap, option or prediction market (outcome share priced 0 to 1). */
+export type Market = "spot" | "perp" | "option" | "prediction";
 
 /** One trade of a venue. */
 export interface Trade {

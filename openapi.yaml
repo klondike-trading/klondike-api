@@ -15,7 +15,11 @@ info:
     * **Real time**: `GET /v1/ws` streams the same data over a WebSocket, as
       JSON or Cap'n Proto frames (see the WebSocket documentation).
     * **Symbols** are unified CCXT symbols: `BTC/USDT` (spot),
-      `BTC/USDT:USDT` (linear perpetual), `BTC/USD:BTC` (inverse perpetual).
+      `BTC/USDT:USDT` (linear perpetual), `BTC/USD:BTC` (inverse perpetual),
+      `BTC/USD:BTC-261202-60000-C` (option: underlying, expiry `YYMMDD`, strike,
+      `C` call or `P` put). **Prediction markets** (binary outcome shares) have
+      the market `prediction`: a price is the probability of the outcome, between
+      0 and 1 in the quote currency.
       **Venues** are CCXT exchange ids (`binance`, `binanceusdm`, `krakenfutures`...).
     * **Timestamps** are milliseconds since the Unix epoch (UTC). Prices are in
       the quote currency, quantities in the base currency (in USD for inverse
@@ -254,7 +258,7 @@ components:
       required: [symbol, market, venues, lastTradeTs]
       properties:
         symbol: { type: string }
-        market: { type: string, enum: [spot, perp] }
+        market: { type: string, enum: [spot, perp, option, prediction] }
         venues:
           type: array
           items: { type: string }
@@ -358,7 +362,7 @@ components:
         symbol: { type: string }
         base: { type: string }
         quote: { type: string, description: "USDT, USDT:USDT..." }
-        market: { type: string, enum: [spot, perp] }
+        market: { type: string, enum: [spot, perp, option, prediction] }
         status: { type: string, enum: [ok, warn, alert, down], description: Data quality only. }
         reasons:
           type: array

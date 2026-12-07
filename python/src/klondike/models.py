@@ -114,7 +114,7 @@ class SymbolInfo:
 
     symbol: str
     market: str
-    """``spot`` or ``perp``."""
+    """``spot``, ``perp``, ``option`` or ``prediction``."""
     venues: List[str] = field(default_factory=list)
     last_trade_ts: int = 0
 
@@ -260,7 +260,7 @@ class Pair:
     quote: str = ""
     """``USDT``, ``USDT:USDT``..."""
     market: str = ""
-    """``spot`` or ``perp``."""
+    """``spot``, ``perp``, ``option`` or ``prediction``."""
     status: str = ""
     """``ok``, ``warn``, ``alert`` or ``down``: data quality only."""
     reasons: List[str] = field(default_factory=list)

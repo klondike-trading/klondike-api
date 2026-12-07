@@ -53,7 +53,7 @@ pub struct Trades {
 pub struct SymbolInfo {
     /// Unified CCXT symbol.
     pub symbol: String,
-    /// `spot` or `perp`.
+    /// `spot`, `perp`, `option` or `prediction`.
     pub market: String,
     /// CCXT exchange ids the symbol traded on.
     pub venues: Vec<String>,
@@ -158,7 +158,7 @@ pub struct Pair {
     pub base: String,
     /// Quote currency: `USDT`, `USDT:USDT`...
     pub quote: String,
-    /// `spot` or `perp`.
+    /// `spot`, `perp`, `option` or `prediction`.
     pub market: String,
     /// `ok`, `warn`, `alert` or `down`: data quality only.
     pub status: String,

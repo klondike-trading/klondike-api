@@ -96,10 +96,10 @@ curl -H "X-API-Key: $KLONDIKE_API_KEY" \
 
 | | |
 |---|---|
-| Symbols | unified [CCXT](https://docs.ccxt.com/#/README?id=contract-naming-conventions) symbols: `BTC/USDT` (spot), `BTC/USDT:USDT` (linear perpetual), `BTC/USD:BTC` (inverse perpetual) |
+| Symbols | unified [CCXT](https://docs.ccxt.com/#/README?id=contract-naming-conventions) symbols: `BTC/USDT` (spot), `BTC/USDT:USDT` (linear perpetual), `BTC/USD:BTC` (inverse perpetual), `BTC/USD:BTC-261202-60000-C` (option: expiry `YYMMDD`, strike, `C` call or `P` put); `market` is `spot`, `perp`, `option` or `prediction` |
 | Venues | CCXT exchange ids: `binance` (spot), `binanceusdm` (USDⓈ-M futures), `krakenfutures`, `kucoinfutures`... |
 | Timestamps | milliseconds since the Unix epoch, UTC; the exchange time when the venue gives one |
-| Prices | in the quote currency of the symbol |
+| Prices | in the quote currency of the symbol; for a prediction market, the probability of the outcome, between 0 and 1 |
 | Quantities | in the base currency; in USD for inverse perpetuals, as on the venues |
 | Costs | in basis points (bps) of the consolidated mid |
 

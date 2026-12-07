@@ -29,7 +29,7 @@ type Trades struct {
 // SymbolInfo is a symbol the API received trades for recently.
 type SymbolInfo struct {
 	Symbol      string   `json:"symbol"`
-	Market      string   `json:"market"` // spot or perp
+	Market      string   `json:"market"` // spot, perp, option or prediction
 	Venues      []string `json:"venues"`
 	LastTradeTs int64    `json:"lastTradeTs"`
 }
@@ -88,7 +88,7 @@ type Pair struct {
 	Symbol              string   `json:"symbol"`
 	Base                string   `json:"base"`
 	Quote               string   `json:"quote"`  // USDT, USDT:USDT...
-	Market              string   `json:"market"` // spot or perp
+	Market              string   `json:"market"` // spot, perp, option or prediction
 	Status              string   `json:"status"` // ok, warn, alert or down: data quality only
 	Reasons             []string `json:"reasons,omitempty"`
 	Exchanges           int      `json:"exchanges"`
