@@ -91,7 +91,8 @@ streaming it when a venue lists it: retry a few seconds later.
 
 `GET /v1/overview`
 
-The market overview, refreshed every few seconds. With `If-None-Match` set to
+The market overview, refreshed every few seconds. It covers spot pairs and perpetuals: options and prediction markets
+have trades, an order book and their terms (`/v1/symbols`, `/v1/trades`, `/v1/orderbook`) but no overview pair. With `If-None-Match` set to
 the `ETag` of the previous response, the API answers `304 Not Modified` while
 it has not changed. It is served gzipped when the client accepts it.
 

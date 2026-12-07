@@ -345,7 +345,7 @@ class Pair:
     quote: str = ""
     """``USDT``, ``USDT:USDT``..."""
     market: str = ""
-    """``spot``, ``perp``, ``option`` or ``prediction``."""
+    """``spot`` or ``perp`` (the overview does not cover options or prediction markets)."""
     status: str = ""
     """``ok``, ``warn``, ``alert`` or ``down``: data quality only."""
     reasons: List[str] = field(default_factory=list)

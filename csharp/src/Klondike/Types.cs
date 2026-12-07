@@ -236,7 +236,7 @@ public sealed record Pair
     public string Base { get; init => field = value ?? ""; } = "";
     /// <summary><c>USDT</c>, <c>USDT:USDT</c>...</summary>
     public string Quote { get; init => field = value ?? ""; } = "";
-    /// <summary><c>spot</c>, <c>perp</c>, <c>option</c> or <c>prediction</c>.</summary>
+    /// <summary><c>spot</c> or <c>perp</c> (the overview does not cover options or prediction markets).</summary>
     public string Market { get; init => field = value ?? ""; } = "";
     /// <summary><c>ok</c>, <c>warn</c>, <c>alert</c> or <c>down</c>: data quality only.</summary>
     public string Status { get; init => field = value ?? ""; } = "";

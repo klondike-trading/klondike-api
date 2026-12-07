@@ -209,7 +209,7 @@ pub struct Pair {
     pub base: String,
     /// Quote currency: `USDT`, `USDT:USDT`...
     pub quote: String,
-    /// `spot`, `perp`, `option` or `prediction`.
+    /// `spot` or `perp` (the overview does not cover options or prediction markets).
     pub market: String,
     /// `ok`, `warn`, `alert` or `down`: data quality only.
     pub status: String,

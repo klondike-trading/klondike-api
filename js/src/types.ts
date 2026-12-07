@@ -9,6 +9,9 @@ export type Side = "buy" | "sell" | "unknown";
 /** Spot pair, perpetual swap, option or prediction market (outcome share priced 0 to 1). */
 export type Market = "spot" | "perp" | "option" | "prediction";
 
+/** Market of an overview pair: the overview does not cover options or prediction markets. */
+export type PairMarket = "spot" | "perp";
+
 /** One trade of a venue. */
 export interface Trade {
   /** Exchange time, ms (receive time when the venue gives none). */
@@ -146,7 +149,7 @@ export interface Pair {
   base: string;
   /** USDT, USDT:USDT... */
   quote: string;
-  market: Market;
+  market: PairMarket;
   /** Data quality only. */
   status: "ok" | "warn" | "alert" | "down";
   /** Why the status is not ok: stale:<venue>, not_live:<venue>, cross_stale:<venue>... Absent when ok. */

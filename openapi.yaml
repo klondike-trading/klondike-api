@@ -402,7 +402,7 @@ components:
         symbol: { type: string }
         base: { type: string }
         quote: { type: string, description: "USDT, USDT:USDT..." }
-        market: { type: string, enum: [spot, perp, option, prediction] }
+        market: { type: string, enum: [spot, perp] }
         status: { type: string, enum: [ok, warn, alert, down], description: Data quality only. }
         reasons:
           type: array

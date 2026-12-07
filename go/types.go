@@ -158,7 +158,7 @@ type Pair struct {
 	Symbol              string   `json:"symbol"`
 	Base                string   `json:"base"`
 	Quote               string   `json:"quote"`  // USDT, USDT:USDT...
-	Market              string   `json:"market"` // spot, perp, option or prediction
+	Market              string   `json:"market"` // spot or perp (the overview does not cover options or prediction markets)
 	Status              string   `json:"status"` // ok, warn, alert or down: data quality only
 	Reasons             []string `json:"reasons,omitempty"`
 	Exchanges           int      `json:"exchanges"`
