@@ -26,12 +26,25 @@ export interface Trades {
   trades: Trade[];
 }
 
+/** The contract of an option, read from its symbol (BTC/USD:BTC-261202-60000-C). */
+export interface Option {
+  underlying: string;
+  quote: string;
+  settle: string;
+  /** Expiry date (UTC), YYYY-MM-DD. */
+  expiry: string;
+  strike: number;
+  type: "call" | "put";
+}
+
 /** A symbol the API received trades for recently. */
 export interface SymbolInfo {
   symbol: string;
   market: Market;
   venues: string[];
   lastTradeTs: number;
+  /** The contract, for the symbols of the option market. */
+  option?: Option;
 }
 
 /** Best bid and ask of one venue; a field is null when the venue has none. */

@@ -14,9 +14,11 @@ venues they traded on. `q` filters on a case insensitive substring.
 {"symbols": [
   {"symbol": "BTC/USDT", "market": "spot", "venues": ["binance", "bybit", "okx"], "lastTradeTs": 1793706479654},
   {"symbol": "BTC/USDT:USDT", "market": "perp", "venues": ["binanceusdm", "bybit"], "lastTradeTs": 1793706479650},
-  {"symbol": "BTC/USD:BTC-261202-60000-C", "market": "option", "venues": ["deribit"], "lastTradeTs": 1793706479600}
+  {"symbol": "BTC/USD:BTC-261202-60000-C", "market": "option", "venues": ["deribit"], "lastTradeTs": 1793706479600, "option": {"underlying": "BTC", "quote": "USD", "settle": "BTC", "expiry": "2026-12-02", "strike": 60000, "type": "call"}}
 ]}
 ```
+
+For an option, `option` gives its contract (underlying, quote and settlement currencies, expiry date in UTC, strike, `call` or `put`), read from the symbol.
 
 ## Trades
 

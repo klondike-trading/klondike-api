@@ -109,6 +109,31 @@ class Trades:
 
 
 @dataclass
+class Option:
+    """The contract of an option, read from its symbol (``BTC/USD:BTC-261202-60000-C``)."""
+
+    underlying: str = ""
+    quote: str = ""
+    settle: str = ""
+    expiry: str = ""
+    """Expiry date (UTC), ``YYYY-MM-DD``."""
+    strike: float = 0.0
+    type: str = ""
+    """``call`` or ``put``."""
+
+    @classmethod
+    def from_dict(cls, d: _Doc) -> Option:
+        return cls(
+            underlying=d.get("underlying") or "",
+            quote=d.get("quote") or "",
+            settle=d.get("settle") or "",
+            expiry=d.get("expiry") or "",
+            strike=float(d.get("strike") or 0),
+            type=d.get("type") or "",
+        )
+
+
+@dataclass
 class SymbolInfo:
     """A symbol the API received trades for recently."""
 
@@ -117,6 +142,8 @@ class SymbolInfo:
     """``spot``, ``perp``, ``option`` or ``prediction``."""
     venues: List[str] = field(default_factory=list)
     last_trade_ts: int = 0
+    option: Optional[Option] = None
+    """The contract, for the symbols of the ``option`` market."""
 
     @classmethod
     def from_dict(cls, d: _Doc) -> SymbolInfo:
@@ -125,6 +152,7 @@ class SymbolInfo:
             market=d.get("market") or "",
             venues=_list(d, "venues"),
             last_trade_ts=int(d.get("lastTradeTs") or 0),
+            option=Option.from_dict(d["option"]) if d.get("option") else None,
         )
 
 

@@ -47,6 +47,21 @@ pub struct Trades {
     pub trades: Vec<Trade>,
 }
 
+/// The contract of an option, read from its symbol (`BTC/USD:BTC-261202-60000-C`).
+#[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
+#[serde(default, rename_all = "camelCase")]
+pub struct OptionContract {
+    pub underlying: String,
+    pub quote: String,
+    pub settle: String,
+    /// Expiry date (UTC), `YYYY-MM-DD`.
+    pub expiry: String,
+    pub strike: f64,
+    /// `call` or `put`.
+    #[serde(rename = "type")]
+    pub kind: String,
+}
+
 /// A symbol the API received trades for recently, with its venues.
 #[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
 #[serde(default, rename_all = "camelCase")]
@@ -59,6 +74,8 @@ pub struct SymbolInfo {
     pub venues: Vec<String>,
     /// Time of the last trade, ms.
     pub last_trade_ts: i64,
+    /// The contract, for the symbols of the `option` market.
+    pub option: Option<OptionContract>,
 }
 
 /// Best bid and ask of one venue on its whole book; `None` when the venue

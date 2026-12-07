@@ -263,6 +263,19 @@ components:
           type: array
           items: { type: string }
         lastTradeTs: { type: integer, format: int64 }
+        option: { $ref: "#/components/schemas/Option" }
+
+    Option:
+      type: object
+      description: The contract of an option, read from its symbol. Present when `market` is `option`.
+      required: [underlying, quote, settle, expiry, strike, type]
+      properties:
+        underlying: { type: string, description: "BTC" }
+        quote: { type: string, description: "USD" }
+        settle: { type: string, description: "Currency of the premium and of the settlement (BTC for BTC/USD:BTC)." }
+        expiry: { type: string, format: date, description: Expiry date, UTC. }
+        strike: { type: number }
+        type: { type: string, enum: [call, put] }
 
     Side:
       type: string

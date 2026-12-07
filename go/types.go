@@ -1,5 +1,11 @@
 package klondike
 
+import (
+	"strconv"
+	"strings"
+	"time"
+)
+
 // Side is the aggressor (taker) side of a trade.
 type Side string
 
@@ -28,10 +34,49 @@ type Trades struct {
 
 // SymbolInfo is a symbol the API received trades for recently.
 type SymbolInfo struct {
-	Symbol      string   `json:"symbol"`
-	Market      string   `json:"market"` // spot, perp, option or prediction
-	Venues      []string `json:"venues"`
-	LastTradeTs int64    `json:"lastTradeTs"`
+	Symbol      string          `json:"symbol"`
+	Market      string          `json:"market"` // spot, perp, option or prediction
+	Venues      []string        `json:"venues"`
+	LastTradeTs int64           `json:"lastTradeTs"`
+	Option      *OptionContract `json:"option,omitempty"` // options only
+}
+
+// OptionContract is the contract of an option symbol (BTC/USD:BTC-261202-60000-C).
+type OptionContract struct {
+	Underlying string  `json:"underlying"` // BTC
+	Quote      string  `json:"quote"`      // USD
+	Settle     string  `json:"settle"`     // BTC
+	Expiry     string  `json:"expiry"`     // 2026-12-02 (UTC date)
+	Strike     float64 `json:"strike"`
+	Type       string  `json:"type"` // call or put
+}
+
+// ParseOption reads the contract out of an option symbol, ok false when the
+// symbol is not one.
+func ParseOption(symbol string) (OptionContract, bool) {
+	colon := strings.IndexByte(symbol, ':')
+	slash := strings.IndexByte(symbol, '/')
+	if colon < 0 || slash < 0 || slash > colon {
+		return OptionContract{}, false
+	}
+	p := strings.Split(symbol[colon+1:], "-")
+	n := len(p)
+	if n != 4 || (p[3] != "C" && p[3] != "P") || len(p[1]) != 6 {
+		return OptionContract{}, false
+	}
+	day, err := time.Parse("060102", p[1])
+	if err != nil {
+		return OptionContract{}, false
+	}
+	strike, err := strconv.ParseFloat(p[2], 64)
+	if err != nil {
+		return OptionContract{}, false
+	}
+	o := OptionContract{Underlying: symbol[:slash], Quote: symbol[slash+1 : colon], Settle: p[0], Expiry: day.Format("2006-01-02"), Strike: strike, Type: "call"}
+	if p[3] == "P" {
+		o.Type = "put"
+	}
+	return o, true
 }
 
 // VenueQuote is the best bid and ask of one venue, nil when the venue has none.

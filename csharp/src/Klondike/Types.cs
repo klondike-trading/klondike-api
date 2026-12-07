@@ -60,6 +60,23 @@ public sealed record TradeBatch
     public IReadOnlyList<Trade> Trades { get; init => field = value ?? []; } = [];
 }
 
+/// <summary>The contract of an option, read from its symbol (<c>BTC/USD:BTC-261202-60000-C</c>).</summary>
+public sealed record OptionContract
+{
+    /// <summary>Underlying asset, <c>BTC</c>.</summary>
+    public string Underlying { get; init => field = value ?? ""; } = "";
+    /// <summary>Quote currency, <c>USD</c>.</summary>
+    public string Quote { get; init => field = value ?? ""; } = "";
+    /// <summary>Currency of the premium and of the settlement.</summary>
+    public string Settle { get; init => field = value ?? ""; } = "";
+    /// <summary>Expiry date (UTC), <c>YYYY-MM-DD</c>.</summary>
+    public string Expiry { get; init => field = value ?? ""; } = "";
+    /// <summary>Strike price, in the quote currency.</summary>
+    public double Strike { get; init; }
+    /// <summary><c>call</c> or <c>put</c>.</summary>
+    public string Type { get; init => field = value ?? ""; } = "";
+}
+
 /// <summary>A symbol the API received trades for recently.</summary>
 public sealed record SymbolInfo
 {
@@ -71,6 +88,8 @@ public sealed record SymbolInfo
     public IReadOnlyList<string> Venues { get; init => field = value ?? []; } = [];
     /// <summary>Time of the last trade, milliseconds since the Unix epoch.</summary>
     public long LastTradeTs { get; init; }
+    /// <summary>The contract, for the symbols of the <c>option</c> market.</summary>
+    public OptionContract? Option { get; init; }
     /// <summary><see cref="LastTradeTs"/> as a date.</summary>
     [JsonIgnore]
     public DateTimeOffset LastTradeTime => DateTimeOffset.FromUnixTimeMilliseconds(LastTradeTs);
