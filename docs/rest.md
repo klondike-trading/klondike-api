@@ -14,11 +14,19 @@ venues they traded on. `q` filters on a case insensitive substring.
 {"symbols": [
   {"symbol": "BTC/USDT", "market": "spot", "venues": ["binance", "bybit", "okx"], "lastTradeTs": 1793706479654},
   {"symbol": "BTC/USDT:USDT", "market": "perp", "venues": ["binanceusdm", "bybit"], "lastTradeTs": 1793706479650},
-  {"symbol": "BTC/USD:BTC-261202-60000-C", "market": "option", "venues": ["deribit"], "lastTradeTs": 1793706479600, "option": {"underlying": "BTC", "quote": "USD", "settle": "BTC", "expiry": "2026-12-02", "strike": 60000, "type": "call"}}
+  {"symbol": "BTC/USD:BTC-261202-60000-C", "market": "option", "venues": ["deribit"], "lastTradeTs": 1793706479600, "option": {"underlying": "BTC", "quote": "USD", "settle": "BTC", "expiry": "2026-12-02", "strike": 60000, "type": "call"}},
+  {"symbol": "KXBTCD-26DEC1117-T61999.99", "market": "prediction", "venues": ["kalshi"], "lastTradeTs": 1793706479500, "prediction": {"question": "Bitcoin above $62,000 on Dec 11 at 5pm EST?", "outcome": "Yes", "otherOutcome": "No", "eventId": "KXBTCD-26DEC1117", "exclusive": false, "category": "Crypto", "close": 1796000000000, "takerFeeRate": 0.07, "makerFeeRate": 0}}
 ]}
 ```
 
-For an option, `option` gives its contract (underlying, quote and settlement currencies, expiry date in UTC, strike, `call` or `put`), read from the symbol.
+For an option, `option` gives its contract (underlying, quote and settlement currencies, expiry date in UTC, strike,
+`call` or `put`), read from the symbol, and, once the venue's reference data is known, the exact expiry (`expiryTs`), the
+currency of the prices (`priceCurrency`) and the `contractSize`.
+
+For a prediction market, `prediction` gives its terms: the `question`, the quoted `outcome` and the mirror one, the event,
+the scheduled `close`, the fee rates and the `result` once resolved. A prediction market is binary and quoted on its first
+outcome; its prices are probabilities between 0 and 1 and a share pays 1 unit of the settle currency when the outcome
+happens. The symbol is the venue's own name of the market (a Kalshi ticker, a Polymarket slug), without a pair.
 
 ## Trades
 

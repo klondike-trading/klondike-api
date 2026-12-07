@@ -75,6 +75,46 @@ public sealed record OptionContract
     public double Strike { get; init; }
     /// <summary><c>call</c> or <c>put</c>.</summary>
     public string Type { get; init => field = value ?? ""; } = "";
+    /// <summary>Exact expiry, milliseconds since the Unix epoch; 0 until the venue's reference data is known.</summary>
+    public long ExpiryTs { get; init; }
+    /// <summary>Currency of the prices (<c>BTC</c> for <c>BTC/USD:BTC</c>).</summary>
+    public string PriceCurrency { get; init => field = value ?? ""; } = "";
+    /// <summary>Base units per contract.</summary>
+    public double ContractSize { get; init; }
+}
+
+/// <summary>
+/// The terms of a prediction market, quoted on its first outcome: prices are probabilities between 0 and 1,
+/// a share pays 1 unit of the settle currency when the outcome happens.
+/// </summary>
+public sealed record Prediction
+{
+    /// <summary>Venue id of the market.</summary>
+    public string MarketId { get; init => field = value ?? ""; } = "";
+    /// <summary>The question of the market.</summary>
+    public string Question { get; init => field = value ?? ""; } = "";
+    /// <summary>Label of the quoted outcome (<c>Yes</c>, a team).</summary>
+    public string Outcome { get; init => field = value ?? ""; } = "";
+    /// <summary>Label of the mirror outcome.</summary>
+    public string OtherOutcome { get; init => field = value ?? ""; } = "";
+    /// <summary>Venue id of the event grouping markets.</summary>
+    public string EventId { get; init => field = value ?? ""; } = "";
+    /// <summary>Title of the event.</summary>
+    public string EventTitle { get; init => field = value ?? ""; } = "";
+    /// <summary>The markets of the event are mutually exclusive.</summary>
+    public bool Exclusive { get; init; }
+    /// <summary>Venue category.</summary>
+    public string Category { get; init => field = value ?? ""; } = "";
+    /// <summary>Scheduled end of trading, milliseconds since the Unix epoch; 0 when unknown.</summary>
+    public long Close { get; init; }
+    /// <summary>The venue's name of the fee schedule.</summary>
+    public string FeeType { get; init => field = value ?? ""; } = "";
+    /// <summary>Taker fee = shares x rate x p x (1 - p), in the settle currency.</summary>
+    public double TakerFeeRate { get; init; }
+    /// <summary>Maker fee, same form.</summary>
+    public double MakerFeeRate { get; init; }
+    /// <summary>Label of the winning outcome once resolved.</summary>
+    public string Result { get; init => field = value ?? ""; } = "";
 }
 
 /// <summary>A symbol the API received trades for recently.</summary>
@@ -90,6 +130,8 @@ public sealed record SymbolInfo
     public long LastTradeTs { get; init; }
     /// <summary>The contract, for the symbols of the <c>option</c> market.</summary>
     public OptionContract? Option { get; init; }
+    /// <summary>The terms, for the symbols of the <c>prediction</c> market.</summary>
+    public Prediction? Prediction { get; init; }
     /// <summary><see cref="LastTradeTs"/> as a date.</summary>
     [JsonIgnore]
     public DateTimeOffset LastTradeTime => DateTimeOffset.FromUnixTimeMilliseconds(LastTradeTs);

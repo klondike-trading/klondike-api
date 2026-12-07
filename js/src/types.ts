@@ -35,6 +35,38 @@ export interface Option {
   expiry: string;
   strike: number;
   type: "call" | "put";
+  /** Exact expiry, ms; absent until the reference data of the venue is known. */
+  expiryTs?: number;
+  /** Currency of the prices (BTC for BTC/USD:BTC). */
+  priceCurrency?: string;
+  /** Base units per contract. */
+  contractSize?: number;
+}
+
+/**
+ * The terms of a prediction market, quoted on its first outcome: prices are
+ * probabilities between 0 and 1, a share pays 1 unit of the settle currency
+ * when the outcome happens.
+ */
+export interface Prediction {
+  marketId?: string;
+  question: string;
+  /** Label of the quoted outcome (Yes, a team). */
+  outcome: string;
+  otherOutcome?: string;
+  eventId?: string;
+  eventTitle?: string;
+  /** The markets of the event are mutually exclusive. */
+  exclusive: boolean;
+  category?: string;
+  /** Scheduled end of trading, ms. */
+  close?: number;
+  feeType?: string;
+  /** Taker fee = shares x rate x p x (1 - p), in the settle currency. */
+  takerFeeRate: number;
+  makerFeeRate: number;
+  /** Label of the winning outcome once resolved. */
+  result?: string;
 }
 
 /** A symbol the API received trades for recently. */
@@ -45,6 +77,8 @@ export interface SymbolInfo {
   lastTradeTs: number;
   /** The contract, for the symbols of the option market. */
   option?: Option;
+  /** The terms, for the symbols of the prediction market. */
+  prediction?: Prediction;
 }
 
 /** Best bid and ask of one venue; a field is null when the venue has none. */

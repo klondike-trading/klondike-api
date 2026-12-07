@@ -38,7 +38,27 @@ type SymbolInfo struct {
 	Market      string          `json:"market"` // spot, perp, option or prediction
 	Venues      []string        `json:"venues"`
 	LastTradeTs int64           `json:"lastTradeTs"`
-	Option      *OptionContract `json:"option,omitempty"` // options only
+	Option      *OptionContract `json:"option,omitempty"`     // options only
+	Prediction  *Prediction     `json:"prediction,omitempty"` // prediction markets only
+}
+
+// Prediction holds the terms of a prediction market: a binary market quoted on
+// its first outcome (Outcome), whose prices are probabilities between 0 and 1.
+// A share pays 1 unit of the settle currency when the outcome happens.
+type Prediction struct {
+	MarketID     string  `json:"marketId,omitempty"` // venue id of the market (Polymarket conditionId, Kalshi ticker)
+	Question     string  `json:"question"`
+	Outcome      string  `json:"outcome"`                // label of the quoted outcome (Yes, a team)
+	OtherOutcome string  `json:"otherOutcome,omitempty"` // label of the mirror outcome (No)
+	EventID      string  `json:"eventId,omitempty"`
+	EventTitle   string  `json:"eventTitle,omitempty"`
+	Exclusive    bool    `json:"exclusive"` // the markets of the event are mutually exclusive
+	Category     string  `json:"category,omitempty"`
+	Close        int64   `json:"close,omitempty"` // scheduled end of trading, ms, 0 unknown
+	FeeType      string  `json:"feeType,omitempty"`
+	TakerFeeRate float64 `json:"takerFeeRate"` // fee = shares x rate x p x (1 - p), in the settle currency
+	MakerFeeRate float64 `json:"makerFeeRate"`
+	Result       string  `json:"result,omitempty"` // winning outcome once resolved
 }
 
 // OptionContract is the contract of an option symbol (BTC/USD:BTC-261202-60000-C).
@@ -49,6 +69,11 @@ type OptionContract struct {
 	Expiry     string  `json:"expiry"`     // 2026-12-02 (UTC date)
 	Strike     float64 `json:"strike"`
 	Type       string  `json:"type"` // call or put
+
+	// From the reference data of the venue, when it is known.
+	ExpiryTs      int64   `json:"expiryTs,omitempty"`      // exact expiry, ms
+	PriceCurrency string  `json:"priceCurrency,omitempty"` // currency of the prices (BTC for BTC/USD:BTC)
+	ContractSize  float64 `json:"contractSize,omitempty"`  // base units per contract
 }
 
 // ParseOption reads the contract out of an option symbol, ok false when the

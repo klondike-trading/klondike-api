@@ -264,6 +264,7 @@ components:
           items: { type: string }
         lastTradeTs: { type: integer, format: int64 }
         option: { $ref: "#/components/schemas/Option" }
+        prediction: { $ref: "#/components/schemas/Prediction" }
 
     Option:
       type: object
@@ -276,6 +277,32 @@ components:
         expiry: { type: string, format: date, description: Expiry date, UTC. }
         strike: { type: number }
         type: { type: string, enum: [call, put] }
+        expiryTs: { type: integer, format: int64, description: "Exact expiry, ms. Absent until the venue's reference data is known." }
+        priceCurrency: { type: string, description: "Currency of the prices (BTC for BTC/USD:BTC). Absent until known." }
+        contractSize: { type: number, description: Base units per contract. Absent until known. }
+
+    Prediction:
+      type: object
+      description: |
+        The terms of a prediction market, present when `market` is `prediction`. A market is binary and quoted on its
+        first outcome (`outcome`): prices are probabilities between 0 and 1, a share pays 1 unit of the settle currency
+        when the outcome happens and 0 otherwise. The mirror outcome has no symbol: a bid for it at q is an ask for the
+        quoted outcome at 1 - q. The symbol is the venue's own name of the market (Kalshi ticker, Polymarket slug).
+      required: [question, outcome, exclusive, takerFeeRate, makerFeeRate]
+      properties:
+        marketId: { type: string, description: Venue id of the market (Polymarket conditionId, Kalshi ticker). }
+        question: { type: string }
+        outcome: { type: string, description: "Label of the quoted outcome (Yes, a team)." }
+        otherOutcome: { type: string, description: "Label of the mirror outcome (No)." }
+        eventId: { type: string, description: Venue id of the event grouping markets. }
+        eventTitle: { type: string }
+        exclusive: { type: boolean, description: The markets of the event are mutually exclusive. }
+        category: { type: string }
+        close: { type: integer, format: int64, description: Scheduled end of trading, ms. Absent when unknown. }
+        feeType: { type: string, description: The venue's name of the fee schedule. }
+        takerFeeRate: { type: number, description: "Taker fee = shares × rate × p × (1 − p), in the settle currency." }
+        makerFeeRate: { type: number, description: Maker fee, same form; 0 when makers pay none or the rate is not published. }
+        result: { type: string, description: Label of the winning outcome once resolved. }
 
     Side:
       type: string

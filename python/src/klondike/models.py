@@ -120,16 +120,70 @@ class Option:
     strike: float = 0.0
     type: str = ""
     """``call`` or ``put``."""
+    expiry_ts: int = 0
+    """Exact expiry, ms; 0 until the reference data of the venue is known."""
+    price_currency: str = ""
+    """Currency of the prices (``BTC`` for ``BTC/USD:BTC``)."""
+    contract_size: float = 0.0
+    """Base units per contract."""
 
     @classmethod
     def from_dict(cls, d: _Doc) -> Option:
         return cls(
+            expiry_ts=int(d.get("expiryTs") or 0),
+            price_currency=d.get("priceCurrency") or "",
+            contract_size=float(d.get("contractSize") or 0),
             underlying=d.get("underlying") or "",
             quote=d.get("quote") or "",
             settle=d.get("settle") or "",
             expiry=d.get("expiry") or "",
             strike=float(d.get("strike") or 0),
             type=d.get("type") or "",
+        )
+
+
+@dataclass
+class Prediction:
+    """The terms of a prediction market, quoted on its first outcome.
+
+    Prices are probabilities between 0 and 1; a share pays 1 unit of the settle
+    currency when the outcome happens."""
+
+    question: str = ""
+    outcome: str = ""
+    """Label of the quoted outcome (``Yes``, a team)."""
+    other_outcome: str = ""
+    market_id: str = ""
+    event_id: str = ""
+    event_title: str = ""
+    exclusive: bool = False
+    """The markets of the event are mutually exclusive."""
+    category: str = ""
+    close: int = 0
+    """Scheduled end of trading, ms; 0 when unknown."""
+    fee_type: str = ""
+    taker_fee_rate: float = 0.0
+    """Taker fee = shares x rate x p x (1 - p), in the settle currency."""
+    maker_fee_rate: float = 0.0
+    result: str = ""
+    """Label of the winning outcome once resolved."""
+
+    @classmethod
+    def from_dict(cls, d: _Doc) -> Prediction:
+        return cls(
+            question=d.get("question") or "",
+            outcome=d.get("outcome") or "",
+            other_outcome=d.get("otherOutcome") or "",
+            market_id=d.get("marketId") or "",
+            event_id=d.get("eventId") or "",
+            event_title=d.get("eventTitle") or "",
+            exclusive=bool(d.get("exclusive")),
+            category=d.get("category") or "",
+            close=int(d.get("close") or 0),
+            fee_type=d.get("feeType") or "",
+            taker_fee_rate=float(d.get("takerFeeRate") or 0),
+            maker_fee_rate=float(d.get("makerFeeRate") or 0),
+            result=d.get("result") or "",
         )
 
 
@@ -144,6 +198,8 @@ class SymbolInfo:
     last_trade_ts: int = 0
     option: Optional[Option] = None
     """The contract, for the symbols of the ``option`` market."""
+    prediction: Optional[Prediction] = None
+    """The terms, for the symbols of the ``prediction`` market."""
 
     @classmethod
     def from_dict(cls, d: _Doc) -> SymbolInfo:
@@ -153,6 +209,7 @@ class SymbolInfo:
             venues=_list(d, "venues"),
             last_trade_ts=int(d.get("lastTradeTs") or 0),
             option=Option.from_dict(d["option"]) if d.get("option") else None,
+            prediction=Prediction.from_dict(d["prediction"]) if d.get("prediction") else None,
         )
 
 

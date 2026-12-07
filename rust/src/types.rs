@@ -60,6 +60,38 @@ pub struct OptionContract {
     /// `call` or `put`.
     #[serde(rename = "type")]
     pub kind: String,
+    /// Exact expiry, ms; 0 until the reference data of the venue is known.
+    pub expiry_ts: i64,
+    /// Currency of the prices (`BTC` for `BTC/USD:BTC`).
+    pub price_currency: String,
+    /// Base units per contract.
+    pub contract_size: f64,
+}
+
+/// The terms of a prediction market, quoted on its first outcome: prices are
+/// probabilities between 0 and 1, a share pays 1 unit of the settle currency
+/// when the outcome happens.
+#[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
+#[serde(default, rename_all = "camelCase")]
+pub struct Prediction {
+    pub market_id: String,
+    pub question: String,
+    /// Label of the quoted outcome (`Yes`, a team).
+    pub outcome: String,
+    pub other_outcome: String,
+    pub event_id: String,
+    pub event_title: String,
+    /// The markets of the event are mutually exclusive.
+    pub exclusive: bool,
+    pub category: String,
+    /// Scheduled end of trading, ms; 0 when unknown.
+    pub close: i64,
+    pub fee_type: String,
+    /// Taker fee = shares x rate x p x (1 - p), in the settle currency.
+    pub taker_fee_rate: f64,
+    pub maker_fee_rate: f64,
+    /// Label of the winning outcome once resolved.
+    pub result: String,
 }
 
 /// A symbol the API received trades for recently, with its venues.
@@ -76,6 +108,8 @@ pub struct SymbolInfo {
     pub last_trade_ts: i64,
     /// The contract, for the symbols of the `option` market.
     pub option: Option<OptionContract>,
+    /// The terms, for the symbols of the `prediction` market.
+    pub prediction: Option<Prediction>,
 }
 
 /// Best bid and ask of one venue on its whole book; `None` when the venue
