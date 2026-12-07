@@ -29,6 +29,32 @@ export interface Trades {
   trades: Trade[];
 }
 
+/**
+ * The latest mark, implied volatilities (fractions: 0.6885 is 68.85 %) and
+ * greeks of an option, as the venue computes them; 0 when unknown. Black-Scholes
+ * greeks on the underlying: delta per unit of underlying, gamma per unit of
+ * underlying price, vega per volatility point (0.01), theta per calendar day,
+ * rho per rate point (0.01).
+ */
+export interface Greeks {
+  /** Exchange time, ms. */
+  ts: number;
+  /** Premium, in the price currency of the option. */
+  mark: number;
+  underlyingPrice: number;
+  indexPrice: number;
+  markIv: number;
+  bidIv: number;
+  askIv: number;
+  delta: number;
+  gamma: number;
+  vega: number;
+  theta: number;
+  rho: number;
+  /** Base units. */
+  openInterest: number;
+}
+
 /** The contract of an option, read from its symbol (BTC/USD:BTC-261202-60000-C). */
 export interface Option {
   underlying: string;
@@ -44,6 +70,8 @@ export interface Option {
   priceCurrency?: string;
   /** Base units per contract. */
   contractSize?: number;
+  /** The latest mark, implied volatilities and greeks, once the venue published them. */
+  greeks?: Greeks;
 }
 
 /**

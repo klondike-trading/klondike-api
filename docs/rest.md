@@ -14,14 +14,17 @@ venues they traded on. `q` filters on a case insensitive substring.
 {"symbols": [
   {"symbol": "BTC/USDT", "market": "spot", "venues": ["binance", "bybit", "okx"], "lastTradeTs": 1793706479654},
   {"symbol": "BTC/USDT:USDT", "market": "perp", "venues": ["binanceusdm", "bybit"], "lastTradeTs": 1793706479650},
-  {"symbol": "BTC/USD:BTC-261202-60000-C", "market": "option", "venues": ["deribit"], "lastTradeTs": 1793706479600, "option": {"underlying": "BTC", "quote": "USD", "settle": "BTC", "expiry": "2026-12-02", "strike": 60000, "type": "call"}},
+  {"symbol": "BTC/USD:BTC-261202-60000-C", "market": "option", "venues": ["deribit"], "lastTradeTs": 1793706479600, "option": {"underlying": "BTC", "quote": "USD", "settle": "BTC", "expiry": "2026-12-02", "strike": 60000, "type": "call", "greeks": {"ts": 1793706479000, "mark": 0.0123, "underlyingPrice": 61510.2, "indexPrice": 61500.5, "markIv": 0.6885, "bidIv": 0.68, "askIv": 0.69, "delta": 0.42, "gamma": 0.00003, "vega": 41.2, "theta": -12.5, "rho": 3.1, "openInterest": 340}}},
   {"symbol": "KXBTCD-26DEC1117-T61999.99", "market": "prediction", "venues": ["kalshi"], "lastTradeTs": 1793706479500, "prediction": {"question": "Bitcoin above $62,000 on Dec 11 at 5pm EST?", "outcome": "Yes", "otherOutcome": "No", "eventId": "KXBTCD-26DEC1117", "exclusive": false, "category": "Crypto", "close": 1796000000000, "takerFeeRate": 0.07, "makerFeeRate": 0}}
 ]}
 ```
 
 For an option, `option` gives its contract (underlying, quote and settlement currencies, expiry date in UTC, strike,
 `call` or `put`), read from the symbol, and, once the venue's reference data is known, the exact expiry (`expiryTs`), the
-currency of the prices (`priceCurrency`) and the `contractSize`.
+currency of the prices (`priceCurrency`) and the `contractSize`. Once the venue publishes them, `greeks` holds the latest
+`mark`, the implied volatilities (`markIv`, `bidIv`, `askIv`, fractions: 0.6885 is 68.85 %), the underlying and index
+prices and the greeks as the venue computes them: `delta` per unit of underlying, `gamma` per unit of underlying price,
+`vega` per volatility point (0.01), `theta` per calendar day, `rho` per rate point (0.01), and the `openInterest`.
 
 For a prediction market, `prediction` gives its terms: the `question`, the quoted `outcome` and the mirror one, the event,
 the scheduled `close`, the fee rates and the `result` once resolved. A prediction market is binary and quoted on its first

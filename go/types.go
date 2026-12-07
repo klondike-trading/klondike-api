@@ -74,6 +74,29 @@ type OptionContract struct {
 	ExpiryTs      int64   `json:"expiryTs,omitempty"`      // exact expiry, ms
 	PriceCurrency string  `json:"priceCurrency,omitempty"` // currency of the prices (BTC for BTC/USD:BTC)
 	ContractSize  float64 `json:"contractSize,omitempty"`  // base units per contract
+
+	Greeks *Greeks `json:"greeks,omitempty"` // the latest mark, implied volatilities and greeks
+}
+
+// Greeks is the latest mark, implied volatilities (fractions: 0.6885 is 68.85 %)
+// and greeks of an option, as the venue computes them; 0 when unknown. The
+// greeks are Black-Scholes greeks on the underlying: delta per unit of
+// underlying, gamma per unit of underlying price, vega per volatility point
+// (0.01), theta per calendar day, rho per rate point (0.01).
+type Greeks struct {
+	Ts              int64   `json:"ts"`   // ms
+	Mark            float64 `json:"mark"` // premium, in the price currency of the option
+	UnderlyingPrice float64 `json:"underlyingPrice"`
+	IndexPrice      float64 `json:"indexPrice"`
+	MarkIV          float64 `json:"markIv"`
+	BidIV           float64 `json:"bidIv"`
+	AskIV           float64 `json:"askIv"`
+	Delta           float64 `json:"delta"`
+	Gamma           float64 `json:"gamma"`
+	Vega            float64 `json:"vega"`
+	Theta           float64 `json:"theta"`
+	Rho             float64 `json:"rho"`
+	OpenInterest    float64 `json:"openInterest"` // base units
 }
 
 // ParseOption reads the contract out of an option symbol, ok false when the

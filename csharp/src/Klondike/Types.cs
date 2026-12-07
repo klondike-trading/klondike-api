@@ -60,6 +60,41 @@ public sealed record TradeBatch
     public IReadOnlyList<Trade> Trades { get; init => field = value ?? []; } = [];
 }
 
+/// <summary>
+/// The latest mark, implied volatilities (fractions: 0.6885 is 68.85 %) and greeks of an option, as the venue
+/// computes them; 0 when unknown. Black-Scholes greeks on the underlying: delta per unit of underlying, gamma per
+/// unit of underlying price, vega per volatility point (0.01), theta per calendar day, rho per rate point (0.01).
+/// </summary>
+public sealed record Greeks
+{
+    /// <summary>Exchange time, milliseconds since the Unix epoch.</summary>
+    public long Ts { get; init; }
+    /// <summary>Premium, in the price currency of the option.</summary>
+    public double Mark { get; init; }
+    /// <summary>Underlying (forward) price the venue prices with, in the quote currency.</summary>
+    public double UnderlyingPrice { get; init; }
+    /// <summary>Spot index, in the quote currency.</summary>
+    public double IndexPrice { get; init; }
+    /// <summary>Mark implied volatility, a fraction.</summary>
+    public double MarkIv { get; init; }
+    /// <summary>Bid implied volatility, 0 without a bid.</summary>
+    public double BidIv { get; init; }
+    /// <summary>Ask implied volatility, 0 without an ask.</summary>
+    public double AskIv { get; init; }
+    /// <summary>Delta, per unit of underlying.</summary>
+    public double Delta { get; init; }
+    /// <summary>Gamma, per unit of underlying price.</summary>
+    public double Gamma { get; init; }
+    /// <summary>Vega, per volatility point (0.01).</summary>
+    public double Vega { get; init; }
+    /// <summary>Theta, per calendar day.</summary>
+    public double Theta { get; init; }
+    /// <summary>Rho, per rate point (0.01).</summary>
+    public double Rho { get; init; }
+    /// <summary>Open interest, in base units.</summary>
+    public double OpenInterest { get; init; }
+}
+
 /// <summary>The contract of an option, read from its symbol (<c>BTC/USD:BTC-261202-60000-C</c>).</summary>
 public sealed record OptionContract
 {
@@ -81,6 +116,8 @@ public sealed record OptionContract
     public string PriceCurrency { get; init => field = value ?? ""; } = "";
     /// <summary>Base units per contract.</summary>
     public double ContractSize { get; init; }
+    /// <summary>The latest mark, implied volatilities and greeks, once the venue published them.</summary>
+    public Greeks? Greeks { get; init; }
 }
 
 /// <summary>

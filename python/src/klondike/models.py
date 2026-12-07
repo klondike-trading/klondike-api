@@ -109,6 +109,50 @@ class Trades:
 
 
 @dataclass
+class Greeks:
+    """The latest mark, implied volatilities and greeks of an option, as the venue computes them.
+
+    Implied volatilities are fractions (0.6885 is 68.85 %). The greeks are Black-Scholes greeks on the
+    underlying: delta per unit of underlying, gamma per unit of underlying price, vega per volatility
+    point (0.01), theta per calendar day, rho per rate point (0.01). 0 when unknown."""
+
+    ts: int = 0
+    """Exchange time, ms."""
+    mark: float = 0.0
+    """Premium, in the price currency of the option."""
+    underlying_price: float = 0.0
+    index_price: float = 0.0
+    mark_iv: float = 0.0
+    bid_iv: float = 0.0
+    ask_iv: float = 0.0
+    delta: float = 0.0
+    gamma: float = 0.0
+    vega: float = 0.0
+    theta: float = 0.0
+    rho: float = 0.0
+    open_interest: float = 0.0
+    """Base units."""
+
+    @classmethod
+    def from_dict(cls, d: _Doc) -> Greeks:
+        return cls(
+            ts=int(d.get("ts") or 0),
+            mark=float(d.get("mark") or 0),
+            underlying_price=float(d.get("underlyingPrice") or 0),
+            index_price=float(d.get("indexPrice") or 0),
+            mark_iv=float(d.get("markIv") or 0),
+            bid_iv=float(d.get("bidIv") or 0),
+            ask_iv=float(d.get("askIv") or 0),
+            delta=float(d.get("delta") or 0),
+            gamma=float(d.get("gamma") or 0),
+            vega=float(d.get("vega") or 0),
+            theta=float(d.get("theta") or 0),
+            rho=float(d.get("rho") or 0),
+            open_interest=float(d.get("openInterest") or 0),
+        )
+
+
+@dataclass
 class Option:
     """The contract of an option, read from its symbol (``BTC/USD:BTC-261202-60000-C``)."""
 
@@ -126,6 +170,8 @@ class Option:
     """Currency of the prices (``BTC`` for ``BTC/USD:BTC``)."""
     contract_size: float = 0.0
     """Base units per contract."""
+    greeks: Optional[Greeks] = None
+    """The latest mark, implied volatilities and greeks, once the venue published them."""
 
     @classmethod
     def from_dict(cls, d: _Doc) -> Option:
@@ -133,6 +179,7 @@ class Option:
             expiry_ts=int(d.get("expiryTs") or 0),
             price_currency=d.get("priceCurrency") or "",
             contract_size=float(d.get("contractSize") or 0),
+            greeks=Greeks.from_dict(d["greeks"]) if d.get("greeks") else None,
             underlying=d.get("underlying") or "",
             quote=d.get("quote") or "",
             settle=d.get("settle") or "",

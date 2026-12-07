@@ -280,6 +280,30 @@ components:
         expiryTs: { type: integer, format: int64, description: "Exact expiry, ms. Absent until the venue's reference data is known." }
         priceCurrency: { type: string, description: "Currency of the prices (BTC for BTC/USD:BTC). Absent until known." }
         contractSize: { type: number, description: Base units per contract. Absent until known. }
+        greeks: { $ref: "#/components/schemas/Greeks" }
+
+    Greeks:
+      type: object
+      description: |
+        The latest mark, implied volatilities and greeks of an option, as the venue computes them; 0 when unknown.
+        Implied volatilities are fractions (0.6885 is 68.85 %). The greeks are Black-Scholes greeks on the underlying:
+        delta per unit of underlying, gamma per unit of underlying price, vega per volatility point (0.01), theta per
+        calendar day, rho per rate point (0.01). Absent until the venue published them.
+      required: [ts, mark, underlyingPrice, indexPrice, markIv, bidIv, askIv, delta, gamma, vega, theta, rho, openInterest]
+      properties:
+        ts: { type: integer, format: int64, description: "Exchange time, ms (receive time when the venue gives none)." }
+        mark: { type: number, description: Premium, in the price currency of the option. }
+        underlyingPrice: { type: number, description: Underlying (forward) price the venue prices with, in the quote currency. }
+        indexPrice: { type: number, description: Spot index, in the quote currency. }
+        markIv: { type: number }
+        bidIv: { type: number, description: 0 without a bid. }
+        askIv: { type: number, description: 0 without an ask. }
+        delta: { type: number }
+        gamma: { type: number }
+        vega: { type: number }
+        theta: { type: number }
+        rho: { type: number }
+        openInterest: { type: number, description: Base units. }
 
     Prediction:
       type: object

@@ -47,6 +47,32 @@ pub struct Trades {
     pub trades: Vec<Trade>,
 }
 
+/// The latest mark, implied volatilities (fractions: 0.6885 is 68.85 %) and
+/// greeks of an option, as the venue computes them; 0 when unknown. Black-Scholes
+/// greeks on the underlying: delta per unit of underlying, gamma per unit of
+/// underlying price, vega per volatility point (0.01), theta per calendar day,
+/// rho per rate point (0.01).
+#[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
+#[serde(default, rename_all = "camelCase")]
+pub struct Greeks {
+    /// Exchange time, ms.
+    pub ts: i64,
+    /// Premium, in the price currency of the option.
+    pub mark: f64,
+    pub underlying_price: f64,
+    pub index_price: f64,
+    pub mark_iv: f64,
+    pub bid_iv: f64,
+    pub ask_iv: f64,
+    pub delta: f64,
+    pub gamma: f64,
+    pub vega: f64,
+    pub theta: f64,
+    pub rho: f64,
+    /// Base units.
+    pub open_interest: f64,
+}
+
 /// The contract of an option, read from its symbol (`BTC/USD:BTC-261202-60000-C`).
 #[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
 #[serde(default, rename_all = "camelCase")]
@@ -66,6 +92,8 @@ pub struct OptionContract {
     pub price_currency: String,
     /// Base units per contract.
     pub contract_size: f64,
+    /// The latest mark, implied volatilities and greeks, once the venue published them.
+    pub greeks: Option<Greeks>,
 }
 
 /// The terms of a prediction market, quoted on its first outcome: prices are
